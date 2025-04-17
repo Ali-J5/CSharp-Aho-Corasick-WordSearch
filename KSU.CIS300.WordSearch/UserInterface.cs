@@ -88,7 +88,49 @@ namespace KSU.CIS300.WordSearch
         /// <param name="e">Click</param>
         private void NewClick(object sender, EventArgs e)
         {
-            L
+            using (TextPrompt textPrompt = new())
+            {
+                if (textPrompt.ShowDialog(this) == DialogResult.OK)
+                {
+                    if (textPrompt.ShowDialog(this) != DialogResult.OK)
+                    {
+                        return;
+                    }
+                    string text = textPrompt.Word.Trim().ToLower();
+                    if (text == null || text.Length < 24)
+                    {
+                        return;
+                    }
+                    uxLetters.Enabled = true;//needs checking
+                    _word = text;
+                    _found = 0;
+                    _matches = new Dictionary<string, bool>();
+                    uxNew.Controls.Clear();
+                    uxMatchesList.Items.Clear();
+                    List<string> matches = Trie.FindMatches(_root, _word);
+                    foreach (string s in matches)
+                    {
+                        if (!_matches.ContainsKey(s))
+                        {
+                            _matches[s] = false;
+                        }
+                    }
+                    uxMatchesLabel.Text = $"{_found} of {_matches.Count} Matches Found";
+                }
+                // lots of questions, fix layoutpanel sizing/figure out.
+                foreach (char c in _word)
+                {
+                    Label letter = new Label();
+                    letter.Margin = new Padding(0);
+                    letter.BackColor = Color.Beige;
+                    letter.TextAlign = ContentAlignment.MiddleCenter;
+                    letter.Font = new Font(FontFamily.GenericMonospace.ToString(), 16);
+                    letter.BorderStyle = BorderStyle.FixedSingle;
+                    letter.Click += LetterClick;
+                    uxNew.Controls.Add(letter);
+
+                }
+            }
         }
 
 

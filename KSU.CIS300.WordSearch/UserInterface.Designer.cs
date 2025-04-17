@@ -35,6 +35,7 @@
             uxOpenFileDialog = new System.Windows.Forms.OpenFileDialog();
             uxMatchesList = new System.Windows.Forms.ListBox();
             uxMatchesLabel = new System.Windows.Forms.Label();
+            uxNew = new System.Windows.Forms.FlowLayoutPanel();
             SuspendLayout();
             // 
             // uxLoad
@@ -99,11 +100,19 @@
             uxMatchesLabel.TabIndex = 5;
             uxMatchesLabel.Text = "Words Found";
             // 
+            // uxNew
+            // 
+            uxNew.Location = new System.Drawing.Point(12, 41);
+            uxNew.Name = "uxNew";
+            uxNew.Size = new System.Drawing.Size(529, 69);
+            uxNew.TabIndex = 6;
+            // 
             // UserInterface
             // 
             AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             ClientSize = new System.Drawing.Size(554, 234);
+            Controls.Add(uxNew);
             Controls.Add(uxMatchesLabel);
             Controls.Add(uxMatchesList);
             Controls.Add(uxCheck);
@@ -125,6 +134,7 @@
         private System.Windows.Forms.OpenFileDialog uxOpenFileDialog;
         private System.Windows.Forms.ListBox uxMatchesList;
         private System.Windows.Forms.Label uxMatchesLabel;
+        private System.Windows.Forms.FlowLayoutPanel uxNew;
     }
 }
 
