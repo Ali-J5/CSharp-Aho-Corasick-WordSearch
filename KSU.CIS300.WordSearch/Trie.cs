@@ -1,6 +1,8 @@
-﻿using System;
+﻿using Microsoft.VisualBasic.ApplicationServices;
+using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net.NetworkInformation;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -61,10 +63,90 @@ namespace KSU.CIS300.WordSearch
             }
             current.IsWord = true;
         }
-
+        /// <summary>
+        ///  Follows the given label from the given node and returns the node that is reached.
+        /// </summary>
+        /// <param name="currentNode">Given node to traverse.</param>
+        /// <param name="label">Label to follow through.</param>
+        /// <returns>Node that is reached.</returns>
         private static Trie FollowCharacter(Trie currentNode, char label)
         {
+            if (currentNode.Children.ContainsKey(label))
+            {
+                return currentNode.Children[label];
+            }
+            if (currentNode.SuffixLink == null)
+            {
+                return currentNode;
+            }
+            return FollowCharacter(currentNode.SuffixLink, label);
+        }
+        /// <summary>
+        ///  Constructs all of the suffix and output links for a trie.
+        /// </summary>
+        /// <param name="root">Root of trie.</param>
+        public static void SetAllLinks(Trie root)
+        {
+            Queue<Trie> nodes = new();
+            foreach(Trie t in root.Children.Values)
+            {
+                t.SuffixLink = root;
+                nodes.Enqueue(t);
+            }
 
+            while (nodes.Count > 0)
+            {
+                Trie z = nodes.Dequeue();
+                foreach (KeyValuePair<char, Trie> ch in z.Children)
+                {
+                    Trie child = ch.Value;
+                    char label = ch.Key;
+                    child.SuffixLink = FollowCharacter(z.SuffixLink, label);
+                    nodes.Enqueue(child);
+                }
+                Trie suffix = z.SuffixLink;
+                if (suffix.IsWord)
+                {
+                    z.OutputLink = suffix;
+                }
+                else
+                {
+                    z.OutputLink = suffix.OutputLink;
+                }
+            }
+        }
+        /// <summary>
+        /// Contains the logic to traverse a trie and returns list of all words found through suffix and output links.
+        /// </summary>
+        /// <param name="root">Root of the node.</param>
+        /// <param name="text">Given text to find words in.</param>
+        /// <returns>List of words found in text.</returns>
+        public static List<string> FindMatches(Trie root, string text)
+        {
+            List<string> matches = new();
+            Trie current = root;
+            for (int i = 0; i < text.Length; i++)
+            {
+                char c = text[i];
+                current = FollowCharacter(current, c);
+
+                if (current.IsWord)
+                {
+                    int start = i - current.Length + 1;
+                    string toAdd = text.Substring(start, current.Length);
+                    matches.Add(toAdd);
+                }
+
+                Trie output = current.OutputLink;
+                while (output != null)
+                {
+                    int start = i - output.Length + 1;
+                    string toAdd = text.Substring(start, output.Length);
+                    matches.Add(toAdd);
+                    output = output.OutputLink;
+                }
+            }
+            return matches;
         }
     }
 }
