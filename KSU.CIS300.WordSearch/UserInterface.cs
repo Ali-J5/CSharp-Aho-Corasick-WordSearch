@@ -10,9 +10,9 @@ using System.Windows.Forms;
 
 namespace KSU.CIS300.WordSearch
 {
-    public partial class Form1 : Form
+    public partial class UserInterface : Form
     {
-        public Form1()
+        public UserInterface()
         {
             InitializeComponent();
         }
