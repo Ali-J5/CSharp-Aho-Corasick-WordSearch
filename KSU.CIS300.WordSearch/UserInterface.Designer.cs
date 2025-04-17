@@ -45,15 +45,18 @@
             uxLoad.TabIndex = 0;
             uxLoad.Text = "Load Dictionary";
             uxLoad.UseVisualStyleBackColor = true;
+            uxLoad.Click += LoadClick;
             // 
             // uxLetters
             // 
+            uxLetters.Enabled = false;
             uxLetters.Location = new System.Drawing.Point(138, 12);
             uxLetters.Name = "uxLetters";
             uxLetters.Size = new System.Drawing.Size(105, 23);
             uxLetters.TabIndex = 1;
             uxLetters.Text = "New Letters";
             uxLetters.UseVisualStyleBackColor = true;
+            uxLetters.Click += NewClick;
             // 
             // uxGiveUp
             // 
@@ -86,7 +89,6 @@
             uxMatchesList.Name = "uxMatchesList";
             uxMatchesList.Size = new System.Drawing.Size(336, 94);
             uxMatchesList.TabIndex = 4;
-            uxMatchesList.SelectedIndexChanged += this.listBox1_SelectedIndexChanged;
             // 
             // uxMatchesLabel
             // 
