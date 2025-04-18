@@ -24,7 +24,7 @@ namespace KSU.CIS300.WordSearch
         /// <summary>
         /// Stores the transitions to the child tries at this node.
         /// </summary>
-        public Dictionary<char, Trie> Children { get; private set; }
+        public Dictionary<char, Trie> Children { get; private set; } = new Dictionary<char, Trie>();
         /// <summary>
         /// The suffix link in the Aho-Corasick Algorithm.
         /// </summary>
@@ -37,29 +37,23 @@ namespace KSU.CIS300.WordSearch
         ///  Adds the given text into the current trie;
         /// </summary>
         /// <param name="text">Text to add.</param>
-        /// <exception cref="ArgumentNullException"></exception>
         public void Add(string text)
         {
             Trie current = this;
-            if (text == null)
-            {
-                throw new ArgumentNullException();
-            }
-            if (text.Length == 0)
-            {
-                current.IsWord = true;
-                return;
-            }
 
             foreach (char c in text)
             {
-                if (!current.Children.ContainsKey(c))
+                Trie temp;
+                if (!current.Children.TryGetValue(c, out temp))
                 {
-                    Trie toAdd = new();
-                    toAdd.Length = current.Length + 1;
-                    current.Children[c] = toAdd;
+                    current.Children[c] = new();
+                    current.Children[c].Length = current.Length + 1;
+                    current = current.Children[c];
                 }
-                current = current.Children[c];
+                else
+                {
+                    current = temp;
+                }
             }
             current.IsWord = true;
         }
