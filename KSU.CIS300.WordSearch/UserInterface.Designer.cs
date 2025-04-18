@@ -67,6 +67,7 @@
             uxGiveUp.TabIndex = 2;
             uxGiveUp.Text = "Give Up";
             uxGiveUp.UseVisualStyleBackColor = true;
+            uxGiveUp.Click += GiveUpClick;
             // 
             // uxCheck
             // 
@@ -76,6 +77,7 @@
             uxCheck.TabIndex = 3;
             uxCheck.Text = "Check Selection";
             uxCheck.UseVisualStyleBackColor = true;
+            uxCheck.Click += CheckClick;
             // 
             // uxOpenFileDialog
             // 

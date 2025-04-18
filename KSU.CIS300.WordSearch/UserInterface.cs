@@ -132,7 +132,89 @@ namespace KSU.CIS300.WordSearch
                 }
             }
         }
+        /// <summary>
+        /// Finishs out the current game for the user.
+        /// </summary>
+        /// <param name="sender">Button Click</param>
+        /// <param name="e">Click</param>
+        private void GiveUpClick(object sender, EventArgs e)
+        {
+            foreach (KeyValuePair<string, bool> p in _matches)
+            {
+                if (!p.Value)
+                {
+                    uxMatchesList.Items.Add(p.Key);
+                }
+            }
+            foreach (Control c in uxNew.Controls)
+            {
+                if (c is Label l)
+                {
+                    l.BackColor = Color.Beige;
+                    l.BorderStyle = BorderStyle.FixedSingle;
+                }
+            }
+            uxNew.Enabled = false;
+            uxCheck.Enabled = false;
+            uxGiveUp.Enabled = false;
+        }
+        /// <summary>
+        /// Contructs the word and checks if it is a match.
+        /// </summary>
+        /// <param name="sender">Button Click</param>
+        /// <param name="e">Click</param>
+        private void CheckClick(object sender, EventArgs e)
+        {
+            int pastSelect = -1;
+            StringBuilder sb = new StringBuilder();
+            for (int i = 0; i < uxNew.Controls.Count; i++)
+            {
+                if (uxNew.Controls[i] is Label l && l.BackColor == Color.BurlyWood)
+                {
+                    if (pastSelect == -1)
+                    {
+                        pastSelect = i;
+                    }
+                    else
+                    {
+                        if (i - pastSelect != 1)
+                        {
+                            MessageBox.Show("Selected letters must be next to eachother");
+                            return;
+                        }
 
+                    }
+                    sb.Append(l.Text);
+                }
+            }
+            if (!_matches.ContainsKey(sb.ToString()))
+            {
+                MessageBox.Show("This is not a word.");
+            }
+            else if (_matches[sb.ToString()])
+            {
+                MessageBox.Show("This word is already found.");
+            }
+            else
+            {
+                _matches[sb.ToString()] = true;
+                _found++;
+                uxMatchesList.Items.Add(sb.ToString());
+                uxMatchesLabel.Text = $"{_found} of {_matches.Count} Matches Found";
+                if (_matches.Count == _found)
+                {
+                    MessageBox.Show("You have won!");
+                    foreach (Control c in uxNew.Controls)
+                    {
+                        if (c is Label l)
+                        {
+                            l.BackColor = Color.Beige;
+                            l.BorderStyle = BorderStyle.FixedSingle;
+                        }
+                    }
+                }
+            }
 
+        }
     }
 }
