@@ -28,15 +28,15 @@ namespace KSU.CIS300.WordSearch
         /// <summary>
         /// The text that the user has entered to play the game.
         /// </summary>
-        private string _word;
+        private string _word = "";
         /// <summary>
         /// All of the words that are possible from the word entered by the user based off of the currently loaded dictionary.
         /// </summary>
-        private Dictionary<string, bool> _matches;
+        private Dictionary<string, bool> _matches = new();
         /// <summary>
         /// The number of words the user has found so far in the current text.
         /// </summary>
-        private int _found;
+        private int _found = 0;
         /// <summary>
         /// Loads a dictionary of words into a new trie.
         /// </summary>
@@ -52,13 +52,10 @@ namespace KSU.CIS300.WordSearch
                     while (!input.EndOfStream)
                     {
                         string word = input.ReadLine().Trim().ToLower();
-                        if (word.Length < 0 && word != null)
-                        {
-                            _root.Add(word);
-                        }
+                        _root.Add(word);
                     }
                 }
-                Trie.SetAllLinks(_root); //Ask if you need the Trie.~~~
+                Trie.SetAllLinks(_root);
                 uxLetters.Enabled = true;
             }
         }
@@ -92,25 +89,29 @@ namespace KSU.CIS300.WordSearch
             {
                 if (textPrompt.ShowDialog(this) == DialogResult.OK)
                 {
-                    string text = textPrompt.Word.Trim().ToLower();
+                    _word = textPrompt.Word.Trim().ToLower();
                 }
                 else
                 {
                     return;
                 }
-                uxLetters.Controls.Clear();
+                uxNew.Controls.Clear();
                 uxMatchesList.Items.Clear();
                 _found = 0;
                 textPrompt.Dispose();
                 _matches = new Dictionary<string, bool>();
 
+                foreach (string word in Trie.FindMatches(_root, _word))
+                {
+                    _matches[word] = false;
+                }
+
                 foreach (char c in _word)
                 {
                     Label letter = new Label();
                     letter.Text = c + "";
-                    letter.Height = uxLetters.Height;
-                    letter.Width = uxLetters.Width / _word.Length;
-
+                    letter.Height = uxNew.Height;
+                    letter.Width = uxNew.Width / _word.Length;
                     letter.Margin = new Padding(0);
                     letter.BackColor = Color.Beige;
                     letter.TextAlign = ContentAlignment.MiddleCenter;
@@ -120,7 +121,7 @@ namespace KSU.CIS300.WordSearch
                     uxNew.Controls.Add(letter);
 
                 }
-                uxLetters.Enabled = uxGiveUp.Enabled = uxCheck.Enabled = true;
+                uxNew.Enabled = uxGiveUp.Enabled = uxCheck.Enabled = true;
                 uxMatchesLabel.Text = $"{_found} of {_matches.Count} Matches Found";
             }
         }
@@ -140,11 +141,8 @@ namespace KSU.CIS300.WordSearch
             }
             foreach (Control c in uxNew.Controls)
             {
-                if (c is Label l)
-                {
-                    l.BackColor = Color.Beige;
-                    l.BorderStyle = BorderStyle.FixedSingle;
-                }
+                    c.BackColor = Color.Beige;
+                    ((Label)c).BorderStyle = BorderStyle.FixedSingle;
             }
             uxNew.Enabled = false;
             uxCheck.Enabled = false;
@@ -157,26 +155,28 @@ namespace KSU.CIS300.WordSearch
         /// <param name="e">Click</param>
         private void CheckClick(object sender, EventArgs e)
         {
-            int pastSelect = -1;
-            StringBuilder sb = new StringBuilder();
-            for (int i = 0; i < uxNew.Controls.Count; i++)
-            {
-                if (uxNew.Controls[i] is Label l && l.BackColor == Color.BurlyWood)
-                {
-                    if (pastSelect == -1)
-                    {
-                        pastSelect = i;
-                    }
-                    else
-                    {
-                        if (i - pastSelect != 1)
-                        {
-                            MessageBox.Show("Selected letters must be next to eachother");
-                            return;
-                        }
+            bool first = false;
+            bool stop = false;
 
+            StringBuilder sb = new StringBuilder();
+            foreach(Control c in uxNew.Controls)
+            {
+                if (c.BackColor == Color.BurlyWood)
+                {
+                    if (stop)
+                    {
+                        MessageBox.Show("Selected letters must be next to eachother");
+                        return;
                     }
-                    sb.Append(l.Text);
+                    sb.Append(c.Text);
+                    first = true;
+                }
+                else
+                {
+                    if (first)
+                    {
+                        stop = true;
+                    }
                 }
             }
             if (!_matches.ContainsKey(sb.ToString()))

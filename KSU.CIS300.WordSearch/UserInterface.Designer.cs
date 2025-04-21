@@ -122,7 +122,7 @@
             Controls.Add(uxLetters);
             Controls.Add(uxLoad);
             Name = "UserInterface";
-            Text = "Form1";
+            Text = "Linear Word Seach Game";
             ResumeLayout(false);
             PerformLayout();
         }
