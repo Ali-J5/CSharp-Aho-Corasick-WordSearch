@@ -90,7 +90,7 @@
             uxMatchesList.Location = new System.Drawing.Point(107, 131);
             uxMatchesList.MultiColumn = true;
             uxMatchesList.Name = "uxMatchesList";
-            uxMatchesList.Size = new System.Drawing.Size(336, 94);
+            uxMatchesList.Size = new System.Drawing.Size(336, 79);
             uxMatchesList.TabIndex = 4;
             // 
             // uxMatchesLabel
@@ -113,7 +113,7 @@
             // 
             AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            ClientSize = new System.Drawing.Size(554, 234);
+            ClientSize = new System.Drawing.Size(554, 220);
             Controls.Add(uxNew);
             Controls.Add(uxMatchesLabel);
             Controls.Add(uxMatchesList);

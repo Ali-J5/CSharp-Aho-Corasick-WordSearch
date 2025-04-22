@@ -1,4 +1,9 @@
-﻿using Microsoft.VisualBasic.ApplicationServices;
+﻿/* Trie.cs
+ * Author: Ali Jebril
+ * Homework 4
+ * CIS300
+ */
+using Microsoft.VisualBasic.ApplicationServices;
 using System;
 using System.Collections.Generic;
 using System.Linq;
