@@ -1,7 +1,5 @@
 ﻿/* TextPrompt.cs
  * Author: Ali Jebril
- * Homework 4
- * CIS300
  */
 using System;
 using System.Collections.Generic;

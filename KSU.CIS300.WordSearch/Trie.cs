@@ -1,7 +1,5 @@
 ﻿/* Trie.cs
  * Author: Ali Jebril
- * Homework 4
- * CIS300
  */
 using Microsoft.VisualBasic.ApplicationServices;
 using System;

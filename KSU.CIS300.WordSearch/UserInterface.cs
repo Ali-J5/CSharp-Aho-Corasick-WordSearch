@@ -1,7 +1,6 @@
 ﻿/* UserInterface.cs
  * Author: Ali Jebril
- * Homework 4
- * CIS300
+ * Data Structures Course Project
  */
 using System;
 using System.Collections.Generic;
